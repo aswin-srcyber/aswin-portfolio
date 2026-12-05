@@ -2,37 +2,34 @@
 Flask server for Aswin S R's portfolio website.
 
 Run:
-    pip install flask
+    pip install -r requirements.txt
     python app.py
 Then open http://127.0.0.1:5000
+
+Project layout:
+    app.py
+    templates/index.html     (page, rendered by Flask)
+    static/style.css         (styles)
+    static/script.js         (behaviour)
+    static/profile.jpg       (your photo)
 """
 import json
 import os
 from datetime import datetime
 
-from flask import Flask, jsonify, request, send_from_directory, abort
+from flask import Flask, jsonify, render_template, request
 
 BASE_DIR = os.path.abspath(os.path.dirname(__file__))
 MESSAGES_FILE = os.path.join(BASE_DIR, "messages.json")
 
-# Only these file types can be downloaded from the folder
-# (keeps app.py and messages.json private).
-ALLOWED_EXTENSIONS = {".html", ".css", ".js", ".jpg", ".jpeg", ".png", ".svg", ".ico", ".pdf"}
-
-app = Flask(__name__)
+# Flask serves /static/<file> automatically from the "static" folder
+# and loads pages from the "templates" folder.
+app = Flask(__name__, static_folder="static", template_folder="templates")
 
 
 @app.route("/")
 def home():
-    return send_from_directory(BASE_DIR, "index.html")
-
-
-@app.route("/<path:filename>")
-def static_files(filename):
-    ext = os.path.splitext(filename)[1].lower()
-    if ext not in ALLOWED_EXTENSIONS:
-        abort(404)
-    return send_from_directory(BASE_DIR, filename)
+    return render_template("index.html")
 
 
 @app.route("/api/contact", methods=["POST"])

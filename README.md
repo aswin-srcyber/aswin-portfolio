@@ -1,25 +1,27 @@
 # Aswin S R - Portfolio Website (Cyber Blue theme)
 
-## Files
-- index.html   - page structure and content
-- style.css    - styling (all colours are variables at the top)
-- script.js    - mobile menu, animations, contact form
-- app.py       - optional Flask server
-- profile.jpg  - your photo
-- requirements.txt
+## Project structure
+    aswin-portfolio/
+    ├── app.py                 Flask server
+    ├── requirements.txt
+    ├── .gitignore
+    ├── templates/
+    │   └── index.html         page structure and content
+    └── static/
+        ├── style.css          styling (all colours are variables at the top)
+        ├── script.js          mobile menu, animations, contact form
+        └── profile.jpg        your photo
 
-Add your resume as `Aswin_SR_Resume.pdf` in this folder (used by the Resume button).
+If you add a resume, put `Aswin_SR_Resume.pdf` in `static/`.
 
-## Run without Python
-Double-click `index.html` (or use VS Code "Live Server").
-
-## Run with Flask
+## Run
+The page uses Flask templates, so run it through Flask (opening `templates/index.html` directly will not load the CSS, JS or photo).
     pip install -r requirements.txt
     python app.py
 Open http://127.0.0.1:5000
 
 ## Change the colours
-Open `style.css` and edit the `:root` variables, e.g.
+Open `static/style.css` and edit the `:root` variables, e.g.
     --accent: #38bdf8;        main colour
     --accent-2: #7dd3fc;      lighter shade
     --accent-rgb: 56, 189, 248;   same colour as R, G, B (for glows)
